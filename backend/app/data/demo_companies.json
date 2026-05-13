@@ -1,0 +1,83 @@
+[
+  {
+    "company_id": "demo-hanse-robotics-gmbh",
+    "company_name": "Hanse Robotics GmbH",
+    "register_number": "HRB 123456",
+    "court": "Amtsgericht Hamburg",
+    "legal_form": "GmbH",
+    "status": "active",
+    "address": "Speicherstadt 12, 20457 Hamburg, Germany",
+    "industry": "Industrial automation",
+    "sources": [
+      {
+        "source_id": "demo",
+        "source_name": "Demo company registry",
+        "url": null,
+        "retrieved_at": "2026-05-13",
+        "notes": "Synthetic demo data for local development."
+      }
+    ],
+    "demo_financials": {
+      "fiscal_year": 2024,
+      "balance_sheet_total": 2450000,
+      "equity": 820000,
+      "liabilities": 1230000,
+      "revenue": 4100000,
+      "net_income": 240000
+    }
+  },
+  {
+    "company_id": "demo-rhein-main-solar-ag",
+    "company_name": "Rhein Main Solar AG",
+    "register_number": "HRB 98765",
+    "court": "Amtsgericht Frankfurt am Main",
+    "legal_form": "AG",
+    "status": "active",
+    "address": "Mainkai 8, 60311 Frankfurt am Main, Germany",
+    "industry": "Renewable energy services",
+    "sources": [
+      {
+        "source_id": "demo",
+        "source_name": "Demo company registry",
+        "url": null,
+        "retrieved_at": "2026-05-13",
+        "notes": "Synthetic demo data for local development."
+      }
+    ],
+    "demo_financials": {
+      "fiscal_year": 2024,
+      "balance_sheet_total": 8800000,
+      "equity": 2100000,
+      "liabilities": 5200000,
+      "revenue": 12600000,
+      "net_income": 620000
+    }
+  },
+  {
+    "company_id": "demo-nordstern-textil-gmbh",
+    "company_name": "Nordstern Textil GmbH",
+    "register_number": "HRB 445566",
+    "court": "Amtsgericht Bremen",
+    "legal_form": "GmbH",
+    "status": "restructuring-notice-demo",
+    "address": "Konsul-Smidt-Strasse 20, 28217 Bremen, Germany",
+    "industry": "Textile wholesale",
+    "sources": [
+      {
+        "source_id": "demo",
+        "source_name": "Demo company registry",
+        "url": null,
+        "retrieved_at": "2026-05-13",
+        "notes": "Synthetic demo data with warning indicators for testing."
+      }
+    ],
+    "demo_financials": {
+      "fiscal_year": 2024,
+      "balance_sheet_total": 1450000,
+      "equity": -120000,
+      "liabilities": 1380000,
+      "revenue": 2900000,
+      "net_income": -310000
+    }
+  }
+]

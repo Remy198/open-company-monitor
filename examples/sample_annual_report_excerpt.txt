@@ -1,0 +1,12 @@
+Company: Hanse Robotics GmbH
+Fiscal year: 2024
+
+The company develops automation systems for industrial customers.
+
+Balance sheet total: EUR 2,450,000
+Equity: EUR 820,000
+Liabilities: EUR 1,230,000
+Revenue: EUR 4,100,000
+Net income: EUR 240,000
+
+Management does not report material going concern uncertainty in this excerpt.

@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+.DS_Store
+node_modules/

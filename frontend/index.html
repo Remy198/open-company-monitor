@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Company Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Open-source MVP</p>
+          <h1>Open Company Monitor</h1>
+        </div>
+        <div id="healthStatus" class="status-pill">Checking API</div>
+      </header>
+
+      <section class="notice">
+        Open-source toolkit for company document analysis. No mass scraping. No legal advice.
+      </section>
+
+      <section class="workspace">
+        <aside class="control-panel" aria-label="Analysis controls">
+          <div class="field-group">
+            <label for="companyQuery">Company search</label>
+            <div class="search-row">
+              <input id="companyQuery" type="search" placeholder="Search demo companies" value="Hanse" />
+              <button id="searchButton" type="button">Search</button>
+            </div>
+            <div id="companyResults" class="result-list"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="documentFile">Document upload</label>
+            <input id="documentFile" type="file" accept=".txt,.pdf,.html,.json" />
+            <div id="uploadMeta" class="meta-line">No document uploaded.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="rawText">Optional text input</label>
+            <textarea id="rawText" rows="8" placeholder="Paste annual report or register excerpt text"></textarea>
+          </div>
+
+          <button id="analyseButton" class="primary-action" type="button">Analyse starten</button>
+          <div id="messageBox" class="message" role="status"></div>
+        </aside>
+
+        <section class="results-grid" aria-label="Analysis results">
+          <article class="card">
+            <div class="card-header">
+              <span>Company data</span>
+              <strong id="companyBadge">Pending</strong>
+            </div>
+            <pre id="companyCard">Search and select a demo company.</pre>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span>Extracted financials</span>
+              <strong id="extractBadge">Pending</strong>
+            </div>
+            <pre id="financialCard">Upload a document or paste text.</pre>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span>Risk signals</span>
+              <strong id="riskBadge">Pending</strong>
+            </div>
+            <div id="signalsCard" class="signal-list">No analysis run yet.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span>Sources and limitations</span>
+              <strong>Trace</strong>
+            </div>
+            <pre id="sourcesCard">No sources loaded.</pre>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

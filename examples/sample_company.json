@@ -1,0 +1,14 @@
+{
+  "company_name": "Hanse Robotics GmbH",
+  "register_number": "HRB 123456",
+  "court": "Amtsgericht Hamburg",
+  "legal_form": "GmbH",
+  "status": "active",
+  "sources": [
+    {
+      "source_id": "demo",
+      "source_name": "Demo company registry",
+      "notes": "Synthetic sample for local testing."
+    }
+  ]
+}

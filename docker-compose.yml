@@ -1,0 +1,10 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8010:8010"
+    environment:
+      - APP_ENV=development
+    volumes:
+      - ./backend/storage:/app/storage
