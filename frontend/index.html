@@ -17,7 +17,9 @@
       </header>
 
       <section class="notice">
-        Open-source toolkit for company document analysis. No mass scraping. No legal advice.
+        <strong>Local-first company risk monitoring demo for lawful, source-aware document analysis.</strong>
+        No mass scraping. No shadow register. No legal, credit or investment advice.
+        <span>Try the demo: search for 'Hanse', select the sample company, paste the sample annual report excerpt or upload a document, then review indicators, risk signals and limitations.</span>
       </section>
 
       <section class="workspace">
@@ -40,9 +42,10 @@
           <div class="field-group">
             <label for="rawText">Optional text input</label>
             <textarea id="rawText" rows="8" placeholder="Paste annual report or register excerpt text"></textarea>
+            <button id="loadSampleButton" class="secondary-action" type="button">Load sample document</button>
           </div>
 
-          <button id="analyseButton" class="primary-action" type="button">Analyse starten</button>
+          <button id="analyseButton" class="primary-action" type="button">Run analysis</button>
           <div id="messageBox" class="message" role="status"></div>
         </aside>
 

@@ -1,5 +1,18 @@
 const API_BASE = "";
 
+const SAMPLE_DOCUMENT_TEXT = `Company: Hanse Robotics GmbH
+Fiscal year: 2024
+
+The company develops automation systems for industrial customers.
+
+Balance sheet total: EUR 2,450,000
+Equity: EUR 820,000
+Liabilities: EUR 1,230,000
+Revenue: EUR 4,100,000
+Net income: EUR 240,000
+
+Management does not report material going concern uncertainty in this excerpt.`;
+
 const state = {
   selectedCompany: null,
   uploadedDocumentId: null,
@@ -14,6 +27,7 @@ const elements = {
   documentFile: document.getElementById("documentFile"),
   uploadMeta: document.getElementById("uploadMeta"),
   rawText: document.getElementById("rawText"),
+  loadSampleButton: document.getElementById("loadSampleButton"),
   analyseButton: document.getElementById("analyseButton"),
   messageBox: document.getElementById("messageBox"),
   companyBadge: document.getElementById("companyBadge"),
@@ -104,6 +118,11 @@ async function selectCompany(companyId) {
   setMessage(`Selected ${company.company_name}.`, "success");
 }
 
+function loadSampleDocument() {
+  elements.rawText.value = SAMPLE_DOCUMENT_TEXT;
+  setMessage("Sample document loaded. Run the analysis to review indicators and signals.", "success");
+}
+
 async function uploadDocument() {
   const file = elements.documentFile.files[0];
   if (!file) {
@@ -189,6 +208,7 @@ elements.companyQuery.addEventListener("keydown", (event) => {
   }
 });
 elements.documentFile.addEventListener("change", () => uploadDocument().catch((error) => setMessage(error.message, "error")));
+elements.loadSampleButton.addEventListener("click", loadSampleDocument);
 elements.analyseButton.addEventListener("click", () => runAnalysis().catch((error) => setMessage(error.message, "error")));
 
 checkHealth();

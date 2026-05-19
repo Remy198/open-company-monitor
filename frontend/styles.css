@@ -103,6 +103,8 @@ h1 {
 }
 
 .notice {
+  display: grid;
+  gap: 6px;
   margin-bottom: 22px;
   padding: 14px 16px;
   border: 1px solid #bfd8df;
@@ -111,6 +113,13 @@ h1 {
   background: #edf8fa;
   color: #21444b;
   font-weight: 650;
+  line-height: 1.45;
+}
+
+.notice span {
+  color: #49656d;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 .workspace {
@@ -180,7 +189,8 @@ textarea:focus {
 }
 
 .search-row button,
-.primary-action {
+.primary-action,
+.secondary-action {
   min-height: 42px;
   border-radius: 6px;
   background: var(--blue);
@@ -192,8 +202,20 @@ textarea:focus {
   padding: 0 14px;
 }
 
-.primary-action {
+.primary-action,
+.secondary-action {
   width: 100%;
+}
+
+.secondary-action {
+  border: 1px solid #bfd0d7;
+  background: #eef6fb;
+  color: #234653;
+}
+
+.secondary-action:hover {
+  border-color: var(--blue);
+  background: #e3f0f7;
 }
 
 .result-list {
