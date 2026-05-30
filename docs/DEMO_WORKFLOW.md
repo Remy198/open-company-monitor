@@ -40,6 +40,24 @@ Run the analysis and review extracted company and financial indicators such as f
 
 Check the risk signal panel for warning language, losses, balance-sheet indicators, incomplete inputs, and the overall heuristic risk level.
 
-## Step 7: Review Sources And Limitations
+## Step 7: Review The Risk Evidence Pack
 
-Review source references and limitations before using any output. The demo is a review aid, not legal, credit, investment, accounting, or audit advice.
+Review the `Risk Evidence Pack` section. It shows the use case, verification status, human-review requirement, relevant user groups, summary, document-derived signals, missing information, verification gaps, and a human review checklist.
+
+Use `Copy JSON` when you need the structured evidence pack. Use `Copy Markdown` when you need a review-note friendly export with these sections:
+
+```text
+# Risk Evidence Pack
+## Use Case
+## Summary
+## Signals
+## Missing Information
+## Verification Gaps
+## Limitations
+## Human Review Checklist
+## Disclaimer
+```
+
+## Step 8: Review Sources And Limitations
+
+Review source references, missing information, verification gaps, and limitations before using any output. Green only refers to the provided demo document. The demo is a review aid, not legal, credit, investment, accounting, or audit advice. It does not check official registers, insolvency registers, current liquidity, or source document completeness.

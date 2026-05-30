@@ -2,7 +2,7 @@
 
 **Ein local-first MVP fuer quellenorientiertes, rechtlich vorsichtiges Unternehmensmonitoring in Deutschland.**
 
-Open Company Monitor ist ein Open-Source-Starter-Kit fuer die strukturierte Pruefung von Unternehmensdokumenten. Die Demo arbeitet lokal mit Demo-Daten oder nutzerbereitgestellten Dokumenten, extrahiert einfache Unternehmens- und Finanzindikatoren und zeigt Risikosignale, Quellenhinweise und Limitationen transparent an.
+Open Company Monitor ist ein Open-Source-Starter-Kit fuer die strukturierte Pruefung von Unternehmensdokumenten. Die Demo arbeitet lokal mit Demo-Daten oder nutzerbereitgestellten Dokumenten, extrahiert einfache Unternehmens- und Finanzindikatoren, zeigt Risikosignale, Quellenhinweise und Limitationen transparent an und erzeugt Risk Evidence Packs fuer die menschliche Nachpruefung.
 
 ## Zielgruppen
 
@@ -18,6 +18,8 @@ Open Company Monitor ist ein Open-Source-Starter-Kit fuer die strukturierte Prue
 - Dokument-Upload oder Texteingabe.
 - Einfache Extraktion von Finanz- und Unternehmensindikatoren.
 - Heuristische Risikosignale.
+- Risk Evidence Packs mit Quelle, extrahiertem Dokumentindikator, Risikosignal, Business Relevance, Confidence, Limitation und empfohlenem menschlichem Pruefschritt.
+- JSON- und Markdown-Export fuer das Evidence Pack.
 - Nachvollziehbare Quellen- und Limitationen-Hinweise.
 
 ## Abgrenzung
@@ -29,6 +31,14 @@ Open Company Monitor ist ein Open-Source-Starter-Kit fuer die strukturierte Prue
 - Keine Rechts-, Kredit-, Anlage-, Audit- oder Steuerberatung.
 
 Die Ergebnisse sind nur ein Hilfsmittel fuer menschliche Pruefung und muessen anhand der Originaldokumente, Quellenbedingungen und fachlichen Anforderungen bewertet werden.
+
+## Use Case: Early Company Risk Screening
+
+Ein Nutzer kann ein Unternehmensdokument hochladen oder Text einfuegen, sofern er das Dokument analysieren darf. Die Demo liefert dann nicht nur eine einfache Risikoampel, sondern ein pruefbares Risk Evidence Pack fuer Restrukturierungsberater, Insolvenzrechtler, Banken und Kreditrisiko-Teams, Legal Departments, Legal Operations, Distressed-M&A-Teams, Unternehmensanalyse und Compliance.
+
+Das Evidence Pack verbindet Quelle, extrahierte Dokumentindikatoren, vorsichtig formulierte Risikosignale, Business Relevance, Confidence, Limitationen und empfohlene menschliche Pruefschritte. Es enthaelt ausserdem `verification_status: unverified_demo_analysis`, `human_review_required: true`, Verification Gaps und fehlende Informationen wie nicht verifizierte offizielle Jahresabschluesse, nicht gepruefte Insolvenzregister, fehlender aktueller Liquiditaetsstatus, nicht gepruefte Registerereignisse und unbekannte Dokumentvollstaendigkeit.
+
+Der Use Case bleibt local-first und demo-basiert: keine externen Datenquellen, keine produktiven Register-Scraper, keine echten Unternehmensdaten, keine Secrets und keine Rechts-, Kredit- oder Anlageberatung. Gruen bezieht sich nur auf das bereitgestellte Demo-Dokument; externe Quellen wurden nicht geprueft.
 
 ## Lokaler Start
 

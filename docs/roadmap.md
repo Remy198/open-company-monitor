@@ -17,12 +17,13 @@
 - Sharper lawful-use, architecture, security, and contribution guidance.
 - Issue templates for bugs, features, and lawful source adapter proposals.
 
-## v0.2 Risk Evidence Packs
+## v0.2.0 Risk Evidence Packs
 
-- Exportable evidence packs for selected companies or documents.
-- Traceable extraction snippets and source references.
-- Analyst notes, confidence notes, and limitation summaries.
-- Review-friendly output for case-by-case workflows.
+- Implemented `risk_evidence_pack` on the company risk analysis response.
+- Added JSON and Markdown evidence-pack exports for early company risk screening from user-provided documents.
+- Added cautious document-derived signal types for negative net income, negative equity, high leverage, liquidity wording, revenue decline, and incomplete data.
+- Added `verification_status`, `human_review_required`, `verification_gaps`, missing-information, limitation, and human-review checklist sections for case-by-case professional review.
+- Kept the workflow local-first and demo-based with no external data sources or production register scrapers.
 
 ## v0.3 Lawful Source Adapter Interface
 

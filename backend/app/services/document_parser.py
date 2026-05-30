@@ -226,4 +226,29 @@ def _parse_number(value: str) -> Optional[float]:
 
 
 def _find_terms(lower_text: str, terms: list[str]) -> list[str]:
-    return [term for term in terms if term.casefold() in lower_text]
+    matches: list[str] = []
+    for term in terms:
+        needle = term.casefold()
+        start = lower_text.find(needle)
+        while start != -1:
+            context = lower_text[max(0, start - 60) : start + len(needle) + 40]
+            if not _is_negated_context(context):
+                matches.append(term)
+                break
+            start = lower_text.find(needle, start + len(needle))
+    return matches
+
+
+def _is_negated_context(context: str) -> bool:
+    negation_markers = [
+        "does not report",
+        "does not indicate",
+        "not report",
+        "not indicate",
+        "no material",
+        "no going concern",
+        "keine wesentliche",
+        "keine hinweise",
+        "nicht berichtet",
+    ]
+    return any(marker in context for marker in negation_markers)
