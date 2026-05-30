@@ -17,6 +17,7 @@ const state = {
   selectedCompany: null,
   uploadedDocumentId: null,
   extractedData: null,
+  latestRisk: null,
 };
 
 const elements = {
@@ -36,6 +37,9 @@ const elements = {
   companyCard: document.getElementById("companyCard"),
   financialCard: document.getElementById("financialCard"),
   signalsCard: document.getElementById("signalsCard"),
+  evidencePackCard: document.getElementById("evidencePackCard"),
+  copyJsonButton: document.getElementById("copyJsonButton"),
+  copyMarkdownButton: document.getElementById("copyMarkdownButton"),
   sourcesCard: document.getElementById("sourcesCard"),
 };
 
@@ -173,6 +177,7 @@ async function runAnalysis() {
     }),
   });
 
+  state.latestRisk = risk;
   renderRisk(risk);
   setMessage("Analysis complete.", "success");
 }
@@ -187,6 +192,13 @@ function renderRisk(risk) {
   summary.textContent = risk.summary;
   elements.signalsCard.appendChild(summary);
 
+  if (risk.risk_level === "green") {
+    const caveat = document.createElement("p");
+    caveat.className = "green-caveat";
+    caveat.textContent = "Green only refers to the provided demo document. External sources were not checked.";
+    elements.signalsCard.appendChild(caveat);
+  }
+
   const list = document.createElement("ul");
   risk.signals.forEach((signal) => {
     const item = document.createElement("li");
@@ -195,10 +207,148 @@ function renderRisk(risk) {
   });
   elements.signalsCard.appendChild(list);
 
+  renderEvidencePack(risk.risk_evidence_pack);
+
   elements.sourcesCard.textContent = formatJson({
     source_references: risk.source_references,
     limitations: risk.limitations,
   });
+}
+
+function renderEvidencePack(pack) {
+  elements.evidencePackCard.innerHTML = "";
+
+  if (!pack) {
+    elements.evidencePackCard.textContent = "No evidence pack generated yet.";
+    return;
+  }
+
+  const header = document.createElement("div");
+  header.className = "evidence-overview";
+  header.innerHTML = `
+    <div><span>Use case</span><strong>${pack.use_case}</strong></div>
+    <div><span>Verification</span><strong>${pack.verification_status}</strong></div>
+    <div><span>Human review</span><strong>${pack.human_review_required ? "Required" : "Not flagged"}</strong></div>
+    <div><span>Relevant for</span><strong>${pack.intended_users.join(", ")}</strong></div>
+  `;
+  elements.evidencePackCard.appendChild(header);
+
+  const summary = document.createElement("p");
+  summary.className = "risk-summary";
+  summary.textContent = pack.summary;
+  elements.evidencePackCard.appendChild(summary);
+
+  elements.evidencePackCard.appendChild(renderSignalTable(pack.signals || []));
+  elements.evidencePackCard.appendChild(renderTextList("Missing information", pack.missing_information || []));
+  elements.evidencePackCard.appendChild(renderVerificationGaps(pack.verification_gaps || []));
+  elements.evidencePackCard.appendChild(renderTextList("Human review checklist", pack.human_review_checklist || []));
+}
+
+function renderSignalTable(signals) {
+  const section = document.createElement("section");
+  section.className = "evidence-section";
+  const title = document.createElement("h2");
+  title.textContent = "Signals";
+  section.appendChild(title);
+
+  if (signals.length === 0) {
+    const empty = document.createElement("p");
+    empty.textContent = "No document-derived warning signals generated from the provided data.";
+    section.appendChild(empty);
+    return section;
+  }
+
+  signals.forEach((signal) => {
+    const item = document.createElement("article");
+    item.className = "evidence-signal";
+    item.innerHTML = `
+      <div class="signal-heading">
+        <strong>${signal.signal_type}</strong>
+        <span>${signal.severity}</span>
+      </div>
+      <p>${signal.business_relevance}</p>
+      <dl>
+        <dt>Indicator</dt><dd>${signal.extracted_indicator}</dd>
+        <dt>Evidence</dt><dd>${signal.evidence_text_short}</dd>
+        <dt>Source</dt><dd>${signal.source_reference}</dd>
+        <dt>Confidence</dt><dd>${signal.confidence}</dd>
+        <dt>Limitation</dt><dd>${signal.limitation}</dd>
+        <dt>Next step</dt><dd>${signal.recommended_next_step}</dd>
+      </dl>
+    `;
+    section.appendChild(item);
+  });
+
+  return section;
+}
+
+function renderVerificationGaps(gaps) {
+  const section = document.createElement("section");
+  section.className = "evidence-section";
+  const title = document.createElement("h2");
+  title.textContent = "Verification gaps";
+  section.appendChild(title);
+
+  if (gaps.length === 0) {
+    const empty = document.createElement("p");
+    empty.textContent = "None recorded.";
+    section.appendChild(empty);
+    return section;
+  }
+
+  gaps.forEach((gap) => {
+    const item = document.createElement("article");
+    item.className = "evidence-signal verification-gap";
+    item.innerHTML = `
+      <div class="signal-heading">
+        <strong>${gap.gap_type}</strong>
+        <span>${gap.status}</span>
+      </div>
+      <p>${gap.business_relevance}</p>
+      <dl>
+        <dt>Limitation</dt><dd>${gap.limitation}</dd>
+        <dt>Next step</dt><dd>${gap.recommended_next_step}</dd>
+      </dl>
+    `;
+    section.appendChild(item);
+  });
+
+  return section;
+}
+
+function renderTextList(titleText, items) {
+  const section = document.createElement("section");
+  section.className = "evidence-section";
+  const title = document.createElement("h2");
+  title.textContent = titleText;
+  section.appendChild(title);
+
+  const list = document.createElement("ul");
+  (items.length ? items : ["None recorded."]).forEach((itemText) => {
+    const item = document.createElement("li");
+    item.textContent = itemText;
+    list.appendChild(item);
+  });
+  section.appendChild(list);
+  return section;
+}
+
+async function copyEvidenceJson() {
+  if (!state.latestRisk?.risk_evidence_pack) {
+    setMessage("Run an analysis before copying the evidence pack.", "warning");
+    return;
+  }
+  await navigator.clipboard.writeText(formatJson(state.latestRisk.risk_evidence_pack));
+  setMessage("Evidence pack JSON copied.", "success");
+}
+
+async function copyEvidenceMarkdown() {
+  if (!state.latestRisk?.risk_evidence_pack_markdown) {
+    setMessage("Run an analysis before copying the evidence pack.", "warning");
+    return;
+  }
+  await navigator.clipboard.writeText(state.latestRisk.risk_evidence_pack_markdown);
+  setMessage("Evidence pack Markdown copied.", "success");
 }
 
 elements.searchButton.addEventListener("click", () => searchCompanies().catch((error) => setMessage(error.message, "error")));
@@ -210,6 +360,8 @@ elements.companyQuery.addEventListener("keydown", (event) => {
 elements.documentFile.addEventListener("change", () => uploadDocument().catch((error) => setMessage(error.message, "error")));
 elements.loadSampleButton.addEventListener("click", loadSampleDocument);
 elements.analyseButton.addEventListener("click", () => runAnalysis().catch((error) => setMessage(error.message, "error")));
+elements.copyJsonButton.addEventListener("click", () => copyEvidenceJson().catch((error) => setMessage(error.message, "error")));
+elements.copyMarkdownButton.addEventListener("click", () => copyEvidenceMarkdown().catch((error) => setMessage(error.message, "error")));
 
 checkHealth();
 searchCompanies().catch(() => {
